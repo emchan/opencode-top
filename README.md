@@ -38,6 +38,10 @@ Side panel tab, opened from the **+** menu:
 
 ![Machine stats side panel tab](docs/screenshots/side-panel.png)
 
+Terminal /top dialog:
+
+![Terminal /top dialog](docs/screenshots/terminal-top.png)
+
 ## Requirements
 
 - OpenCode **2.5.x**. Desktop 2.5.1 was the target.
