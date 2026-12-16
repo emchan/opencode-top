@@ -28,6 +28,16 @@ Metrics per machine:
 When a [llama.cpp](https://github.com/ggml-org/llama.cpp) server is reachable from the OpenCode server, the stats also
 show the loaded model(s), prefill/generation phase, tokens/second, KV cache usage and queued requests.
 
+## Screenshots
+
+Composer pill, above the prompt:
+
+![Composer pill showing CPU and memory](docs/screenshots/composer-pill.png)
+
+Side panel tab, opened from the **+** menu:
+
+![Machine stats side panel tab](docs/screenshots/side-panel.png)
+
 ## Requirements
 
 - OpenCode **2.5.x**. Desktop 2.5.1 was the target.
