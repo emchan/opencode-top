@@ -42,6 +42,10 @@ Terminal /top dialog:
 
 ![Terminal /top dialog](docs/screenshots/terminal-top.png)
 
+Settings page, one row per connected server:
+
+![Machine stats settings page](docs/screenshots/settings-servers.png)
+
 ## Requirements
 
 - OpenCode **2.5.x**. Desktop 2.5.1 was the target.
