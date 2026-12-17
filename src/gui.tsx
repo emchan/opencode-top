@@ -3,7 +3,7 @@
  *
  * Contributes a standalone "Machine stats" settings page (one row per
  * connected server), a Machine stats tab in the session side panel, a
- * composer pill with a compact CPU/MEM summary, and the `/top` command that
+ * composer pill with a compact CPU/MEM/GMEM summary, and the `/top` command that
  * opens the settings page. Desktop 2.5.1 never mounts `page: "servers"`
  * sections, so the settings view ships as a page instead.
  */
@@ -12,12 +12,22 @@ import { Command, ComposerPill, MenuItem, Panel, Plugin, SettingsPage, type Comp
 import { ServersSection } from "./gui/servers-section"
 import { SessionStats } from "./gui/session-panel"
 import { startStatsPoll } from "./gui/poll"
+import type { MachineStats } from "./rpc"
 
 function toneFor(cpu: number | null): ComposerPillView["tone"] {
   if (cpu === null) return undefined
   if (cpu >= 90) return "danger"
   if (cpu >= 70) return "warning"
   return "success"
+}
+
+/** Highest GPU memory usage across the machine's GPUs, as a pill label. */
+function gpuMemoryLabel(stats: MachineStats): string {
+  const percents = stats.gpus
+    .map((gpu) => gpu.memoryPercent)
+    .filter((value): value is number => value !== null)
+  if (percents.length === 0) return "n/a"
+  return `${Math.max(...percents).toFixed(0)}%`
 }
 
 export default Plugin.define({
@@ -99,7 +109,7 @@ export default Plugin.define({
         const cpu = stats.cpu.percent
         return {
           icon: "server",
-          label: `CPU ${cpu === null ? "n/a" : `${cpu.toFixed(0)}%`} · MEM ${stats.memory.percent.toFixed(0)}%`,
+          label: `CPU ${cpu === null ? "n/a" : `${cpu.toFixed(0)}%`} · MEM ${stats.memory.percent.toFixed(0)}% · GMEM ${gpuMemoryLabel(stats)}`,
           title: "Machine stats",
           tone: toneFor(cpu),
           rows: [{ id: "open", label: "Open Machine stats panel", run: openPanel }],

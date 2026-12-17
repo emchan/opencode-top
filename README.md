@@ -14,7 +14,7 @@ terminal UI.
 | --- | --- |
 | Desktop: **Machine stats** settings page | One row per connected server, refreshed every 2s |
 | Desktop: session side panel, **Machine stats** tab | Stats for the session's server (open from the **+** menu) |
-| Desktop: composer pill | Compact `CPU x% · MEM y%` summary; click for the panel |
+| Desktop: composer pill | Compact `CPU x% · MEM y% · GMEM z%` summary (GPU memory is the highest across GPUs, or `n/a`); click for the panel |
 | Desktop and terminal: `/top` | Desktop opens the settings page; the terminal opens a live dialog |
 
 Metrics per machine:
